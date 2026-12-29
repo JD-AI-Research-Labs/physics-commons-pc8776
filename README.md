@@ -1,10 +1,10 @@
 # Finite tests for a pyramid in two-medium first-passage percolation
 
-Proposed solution to [Physics Commons PC-8776](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8776), [Auffinger, Damron and Hanson, Question 38](https://arxiv.org/pdf/1511.03262#page=142).
+**Partial result for [PC-8776](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8776).** [Auffinger, Damron and Hanson, Question 38](https://arxiv.org/pdf/1511.03262#page=142) remains open. Under the same moment and zero-mass assumptions below, [Feng-Yuan Kuang, #9122](https://github.com/OpenRSI-Foundation/physics-commons/issues/9122), opened before our submission, already proves that a pyramid occurs if and only if one of a specified countable family of finite-volume tests succeeds. [That proof](https://github.com/fykuang02/open-problem/blob/12d8802b097d2cd12bb3b595685f219cc8fe3904/problems/PC-8776/README.md) uses three product integrals.
 
-**A pyramid occurs if and only if a finite set of strict polynomial inequalities in finitely many values of the two distribution functions succeeds at some scale.** The tests below specify the entire family explicitly. A successful test gives a strictly positive lower bound on the gap. There are also finite two-sided approximations to all three vertical time constants, to any prescribed additive precision.
+Here each test uses strict polynomial inequalities involving only finitely many cumulative distribution function (CDF) values at rational arguments. The bounds approximate all three vertical time constants from both sides. We prove their **joint weak continuity** within the stated class and give a [local replacement bound](examples.md) excluding enhancement in some cases even for incomparable laws. Two examples on the same supports have opposite outcomes.
 
-This is a countable union of finite tests. There is no prescribed bound on the scale. The search for a positive certificate terminates for every strictly enhanced pair given computable cumulative distribution function (CDF) values at rational arguments. It need not terminate on equality. The method is intended as a characterization, and exhaustive enumeration can be extremely expensive.
+**Scope of the certificates.** Our family is countable and has no a priori bound on test size. A successful test gives a strictly positive lower bound on the gap. If one algorithm approximates the two CDFs at any given rational argument to any requested precision, the search terminates for every strictly enhanced pair. It need not terminate on equality. There is no general certificate of non-enhancement here, and these tests do not identify which structural properties of the laws produce a pyramid.
 
 ## Model
 
@@ -18,7 +18,7 @@ The criterion itself does not use any of these constants as inputs.
 
 All boxes are closed lattice squares in the maximum norm, and paths in a box use only its induced edges. In each test choose a positive integer $b$. Replace a time in $((j-1)/b,j/b]$, $1\le j\le b^2$, by the lower endpoint in a **lower** test and the upper endpoint in an **upper** test. Zero stays zero. Above $b$ use $b$ in a lower test and infinity in an upper test. Each rounded law uses only $F(0),F(1/b),\ldots,F(b)$. Infinity deletes that edge.
 
-All probabilities below are finite polynomials. For every assignment of bins to the box edges, include the product of its bin probabilities if the indicated event holds. The path problems deciding inclusion have rational costs. For a test with more than one type of box use the largest event probability, so a strict upper bound must hold for each type.
+For each fixed box type the event probability is a polynomial in the indicated CDF values. For every assignment of bins to the box edges, include the product of its bin probabilities if the indicated event holds. The path problems deciding inclusion have rational costs. For a test with more than one type of box use the largest event probability, so a strict upper bound must hold for each type.
 
 ### Lower test for a medium $D$
 
@@ -44,14 +44,14 @@ p<r^{(2R+1)^2}\quad\text{and}\quad B<1/8,
 $$
 report $U=u+32CA$.
 
-### Decision condition
+### Certificate of strict enhancement
 
 Take one successful upper test in $I$ and one successful lower test in each homogeneous medium, allowing separate parameters. The condition on the laws is that **there exist such tests with**
 $$
 U_I<\min(L_-,L_+).
 $$
 
-[Proof](proof.md). Each lower output is at most the corresponding time constant and each upper output at least that constant. They approach it arbitrarily closely. Dovetailing the tests, or enumerating all parameter tuples in order of total description length, therefore gives the stated criterion. The margin $\min(L_-,L_+)-U_I$ certifies a time advantage. For finite rational supports and rational probabilities these comparisons can all be made exactly. With computable CDF values one can instead certify a strict comparison by refining error intervals in parallel. To approximate any one constant within a requested tolerance search for a pair of its own bounds closer than that tolerance.
+[Proof](proof.md). Each lower output is at most the corresponding time constant and each upper output at least that constant. They approach it arbitrarily closely. Dovetailing the tests, or enumerating all parameter tuples in order of total description length, therefore gives the stated criterion. The margin $\min(L_-,L_+)-U_I$ certifies a time advantage. For finite rational supports and rational probabilities these comparisons can all be made exactly. With uniformly computable rational-argument CDF values one can instead certify a strict comparison by refining error intervals in parallel. To approximate any one constant within a requested tolerance search for a pair of its own bounds closer than that tolerance.
 
 ## Two examples with the same supports
 

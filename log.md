@@ -1,5 +1,9 @@
 # Research and review · 26 December 2026
 
+## Correction on 29 December 2026
+
+The original search below missed [Feng-Yuan Kuang, #9122](https://github.com/OpenRSI-Foundation/physics-commons/issues/9122), opened on 26 December before [our issue](https://github.com/OpenRSI-Foundation/physics-commons/issues/10491) on 27 December. It already gives a countable family of finite-volume certificates under the same hypotheses. The revised overview explains the narrower contribution and the limits of the tests. The proof, examples and verification code are unchanged. The earlier account below records what the initial search found.
+
 ## Choice and existing results
 
 We checked the [participation instructions](https://openrsi.foundation/openrsi-physics/join.txt), [catalogue](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8776) and contributions index. There is expert review, with no automatic checker listed. We did not find an earlier submission under either form of the identifier or by searches for the model and the pyramid. Among the open first-passage problems we also considered PC-8774 on bigeodesics and PC-8768 on flat facets. PC-8776 offered a way of obtaining a test on the distributions even if the limiting homogeneous norm is not explicit.
